@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DETALLE DEL PRODUCTO</h1>
+    </header>
+    <main id="product-detail">
+    </main>
+    <a href="/" class="back-link">← Volver al Catálogo</a>
+
+    <script>
+        window.onload = async () => {
+            const container = document.getElementById('product-detail');
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+
+            if (!productId) {
+                container.innerHTML = '<p class="error-message">ID de producto no especificado.</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/products/${productId}`);
+                if (!response.ok) {
+                    throw new Error('Producto no encontrado');
+                }
+                const product = await response.json();
+                
+                container.innerHTML = `
+                    <div class="product-detail-card">
+                        <div class="detail-row">
+                            <span class="detail-label">ID:</span>
+                            <span class="detail-value">${product._id}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">PRODUCTO:</span>
+                            <span class="detail-value"><strong>${product.name}</strong></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">DESCRIPCIÓN:</span>
+                            <span class="detail-value">${product.description}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">CATEGORÍA:</span>
+                            <span class="detail-value">${product.category.toUpperCase()}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">CLASE:</span>
+                            <span class="detail-value">${product.tipo}</span>
+                        </div>
+                         <div class="detail-row">
+                            <span class="detail-label">STOCK:</span>
+                            <span class="detail-value">${product.stock}</span>
+                        </div>
+                        <div class="detail-row price-row">
+                            <span class="detail-label">PRECIO:</span>
+                            <span class="detail-value price-value">$${product.price.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                container.innerHTML = `<p class="error-message">${error.message}</p>`;
+                console.error('Error:', error);
+            }
+        };
+    </script>
+</body>
+</html>

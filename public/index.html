@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GESTIÓN DE PRODUCTOS</h1>
+    </header>
+    <main>
+        <div class="table-container">
+            <h2>Catálogo de Productos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>PRODUCTO</th>
+                        <th>CATEGORÍA</th>
+                        <th>CLASE</th>
+                        <th>PRECIO</th>
+                    </tr>
+                </thead>
+                <tbody id="product-list"></tbody>
+            </table>
+        </div>
+        <div class="main-controls">
+            <button id="toggle-form-btn">Crear Nuevo Producto</button>
+        </div>
+        <div class="form-container hidden">
+            <h2>Crear Nuevo Producto</h2>
+            <form id="create-form">
+                <input type="text" id="name" placeholder="Nombre del Producto" required>
+                <input type="number" id="price" placeholder="Precio" step="0.01" required>
+                <input type="text" id="description" placeholder="Descripción">
+                <input type="text" id="category" placeholder="Categoría" required>
+                <input type="number" id="stock" placeholder="Stock" required>
+                <input type="text" id="tipo" placeholder="Clase/Tipo">
+                <button type="submit">Crear Producto</button>
+            </form>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

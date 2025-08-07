@@ -1,0 +1,216 @@
+body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    margin: 0;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+header {
+    text-align: center;
+    color: #555;
+    padding-bottom: 32px;
+}
+
+h1 {
+    color: #1a1a1a;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 2.5em;
+}
+
+main {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.main-controls {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#toggle-form-btn {
+    padding: 12px 24px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#toggle-form-btn:hover {
+    background-color: #333;
+}
+
+.form-container, .table-container, .product-detail-card {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+form {
+    border: 1px solid #e0e0e0;
+    padding: 30px;
+}
+
+#create-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+form input, form button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#create-form input {
+    grid-column: span 1;
+}
+
+form button {
+    grid-column: span 2;
+    background-color: #F7C309;
+    color: #1a1a1a;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #e6b308;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+#edit-form input {
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #F7C309;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 18px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #555;
+    font-weight: 300;
+}
+
+.price-row {
+    background-color: #f9f9f9;
+    margin-top: 10px;
+}
+
+.price-value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.detail-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.detail-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 10px;
+    min-width: 120px;
+}
+
+.btn-edit {
+    background-color: #000000;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #CC001F;
+    color: white;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 18px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.error-message {
+    text-align: center;
+    font-size: 20px;
+    color: #d9534f;
+    padding: 40px;
+    border: 1px solid #d9534f;
+}
